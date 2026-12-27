@@ -15,4 +15,6 @@ enum PRONOUN {
 	FEMALE,
 	MALE_PLURAL,
 	FEMALE_PLURAL,
+	## Countries spoken without an article, as in "gol de Cuba"
+	NONE,
 }

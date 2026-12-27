@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="CountryData" load_steps=2 format=3 uid="uid://djh1xgfhkqvw7"]
+
+[ext_resource type="Script" path="res://countries/country_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+id = "capeverde"
+display_name = "Cabo Verde"
+pronoun = 4

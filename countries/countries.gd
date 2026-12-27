@@ -4,44 +4,84 @@ class_name Countries
 
 ## list of all country ids
 static var ids = [
+	'algeria',
+	'angola',
 	'argentina',
 	'australia',
+	'austria',
 	'belgium',
+	'bolivia',
 	'brazil',
 	'cameroon',
 	'canada',
+	'capeverde',
 	'chile',
 	'china',
 	'colombia',
 	'costarica',
+	'croatia',
+	'cuba',
+	'czechia',
+	'denmark',
 	'dominican_republic',
+	'ecuador',
+	'egypt',
+	'england',
+	'finland',
 	'france',
 	'germany',
+	'greece',
 	'guyana',
 	'hungary',
+	'iceland',
 	'india',
 	'indonesia',
+	'iran',
+	'iraq',
+	'ireland',
 	'israel',
 	'italy',
+	'jamaica',
 	'japan',
+	'kenya',
 	'kiribati',
 	'lebanon',
 	'malaysia',
 	'mexico',
+	'morocco',
+	'mozambique',
+	'netherlands',
 	'newzeland',
 	'nigeria',
+	'northkorea',
+	'norway',
+	'panama',
+	'paraguay',
+	'peru',
+	'philippines',
 	'poland',
 	'portugal',
+	'qatar',
+	'russia',
+	'saudiarabia',
+	'scotland',
+	'senegal',
+	'singapore',
 	'somalia',
-	'southkorea',
 	'southafrica',
+	'southkorea',
 	'spain',
+	'suriname',
+	'sweden',
+	'switzerland',
 	'thailand',
+	'tunisia',
 	'turkey',
 	'uk',
 	'ukraine',
 	'uruguay',
 	'us',
+	'venezuela',
 	'vietnam',
 	'wales',
 ]
@@ -93,15 +133,22 @@ static func get_pronoun_audio(id: String) -> AudioStream:
 	if not ids.has(id): return null
 	var pronoun: CountryData.PRONOUN = get_pronoun(id)
 	var path: String = "res://games/ballgame/audio/do.ogg"
-	if pronoun == CountryData.PRONOUN.FEMALE:
-		path = "res://games/ballgame/audio/da.ogg"
+	match pronoun:
+		CountryData.PRONOUN.FEMALE:
+			path = "res://games/ballgame/audio/da.ogg"
+		CountryData.PRONOUN.MALE_PLURAL:
+			path = "res://games/ballgame/audio/dos.ogg"
+		CountryData.PRONOUN.FEMALE_PLURAL:
+			path = "res://games/ballgame/audio/das.ogg"
+		CountryData.PRONOUN.NONE:
+			path = "res://games/ballgame/audio/de.ogg"
 	var res: AudioStream = load(path)
 	return res
 
 
 ## Returns the AudioStream given number. Null if not found
 static func get_number_audio(number: int) -> AudioStream:
-	if number > numbers.size(): return null
+	if number < 0 or number >= numbers.size(): return null
 	var path: String = numbers[number]
 	var res: AudioStream = load(path)
 	return res

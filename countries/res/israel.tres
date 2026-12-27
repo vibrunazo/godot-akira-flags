@@ -6,3 +6,4 @@
 script = ExtResource("1_8wj5t")
 id = "israel"
 display_name = "Israel"
+pronoun = 4
