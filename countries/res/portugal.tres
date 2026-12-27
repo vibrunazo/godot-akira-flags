@@ -6,3 +6,4 @@
 script = ExtResource("1_ahenx")
 id = "portugal"
 display_name = "Portugal"
+pronoun = 4

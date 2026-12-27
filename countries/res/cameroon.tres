@@ -6,3 +6,4 @@
 script = ExtResource("1_k48q1")
 id = "cameroon"
 display_name = "Camarões"
+pronoun = 4
